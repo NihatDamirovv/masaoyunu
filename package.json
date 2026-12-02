@@ -1,0 +1,22 @@
+{
+  "name": "masaoyunu",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:games": "node engine/build.mjs",
+    "test:games": "node engine/smoke.mjs",
+    "build:covers": "node engine/smoke.mjs --covers"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "5.2.6",
+    "chess.js": "1.4.0",
+    "lucide-react": "0.468.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1"
+  }
+}

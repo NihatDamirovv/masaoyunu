@@ -1,0 +1,25 @@
+body:has(.ten-seconds-page) { background: #132b32; }
+.ten-seconds-page {
+  width: min(480px, calc(100% - 32px));
+  margin: 38px auto 68px;
+  color: #f3f9f5;
+}
+.ten-seconds-page h1 { margin: 12px 0 4px; }
+.ten-seconds-page .back-link { color: #adebd9; }
+.ten-seconds-page .m-reward-notice small { display: block; }
+.ten-seconds-panel {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 35px 16px;
+  background: #1d3c44;
+  border: 1px solid #45717a;
+  border-radius: 18px;
+}
+.ten-seconds-display { font-size: clamp(2.75rem, 12vw, 4.6rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ten-seconds-display small { font-size: .38em; }
+.ten-seconds-panel button { min-width: 160px; min-height: 48px; }
+.ten-seconds-panel[data-outcome="won"] { border-color: #8cdda9; }
+.ten-seconds-panel p { margin: 0; }
+.ten-seconds-panel a { color: #a8efc7; text-decoration: underline; }

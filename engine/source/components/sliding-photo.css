@@ -1,0 +1,99 @@
+.slide-puzzle-page {
+  max-width: 570px;
+  margin: 0 auto;
+}
+.slide-photo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 11px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--m-line);
+  border-radius: 16px;
+  background: var(--m-panel);
+}
+.slide-photo-meta figure {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  margin: 0;
+  color: var(--m-muted);
+  font-size: 0.72rem;
+}
+.slide-photo-meta img {
+  width: clamp(59px, 17vw, 89px);
+  height: auto;
+  display: block;
+  border-radius: 7px;
+}
+.slide-photo-stats {
+  display: grid;
+  gap: 4px;
+  color: var(--m-text);
+}
+.slide-photo-stats strong {
+  font-size: 1.02rem;
+}
+.slide-photo-stats strong span {
+  margin-inline-start: 7px;
+  font-size: 1.32rem;
+}
+.slide-photo-stats > span {
+  color: var(--m-muted);
+  font-size: 0.85rem;
+}
+.slide-puzzle-page .slide-puzzle-board {
+  margin: 12px 0;
+  border-radius: 10px;
+  background: #172e30;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.slide-puzzle-page .slide-puzzle-board :is(button, .slide-drop-slot) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / var(--slide-size));
+  height: calc(100% / var(--slide-size));
+}
+.slide-puzzle-page .slide-puzzle-board button {
+  background-color: #487571;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  border: 0;
+  border-radius: 0;
+  opacity: 1;
+  touch-action: none;
+  box-shadow:
+    inset 0 0 0 1px #1421229c,
+    inset 0 0 0 2px #ffffff22;
+  transition: transform 185ms cubic-bezier(0.21, 0.72, 0.38, 1);
+  cursor: grab;
+}
+.slide-puzzle-page .slide-puzzle-board button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.slide-puzzle-board .slide-drop-slot {
+  pointer-events: none;
+  background-color: #182f33;
+  background-image: linear-gradient(145deg, #203f43, #182f33);
+  box-shadow: inset 0 0 0 2px #769b9755;
+}
+.slide-puzzle-page .slide-puzzle-board button.slide-photo-dragging {
+  z-index: 3;
+  cursor: grabbing;
+  transition: none;
+  box-shadow:
+    inset 0 0 0 2px #d9f1e9,
+    0 4px 12px #0c171b80;
+}
+.slide-puzzle-page.slide-puzzle-still .slide-puzzle-board button {
+  transition: none;
+}
+.slide-puzzle-page .slide-photo-solved button,
+.slide-puzzle-page .slide-photo-solved .slide-drop-slot {
+  box-shadow: none;
+}

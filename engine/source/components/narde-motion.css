@@ -1,0 +1,198 @@
+.nd-drag-ghost.nd-rival-flight {
+  transition: none;
+  will-change: transform;
+  animation: nd-rival-arc 385ms cubic-bezier(0.25, 0.61, 0.3, 1) both;
+}
+@keyframes nd-rival-arc {
+  0% {
+    transform: translate(-50%, -50%);
+  }
+  28% {
+    transform: translate(-50%, -50%)
+      translate(
+        calc(var(--nd-rival-x) * 0.22),
+        calc(var(--nd-rival-y) * 0.22 - 12px)
+      )
+      scale(1.045);
+  }
+  74% {
+    transform: translate(-50%, -50%)
+      translate(
+        calc(var(--nd-rival-x) * 0.84),
+        calc(var(--nd-rival-y) * 0.84 - 8px)
+      )
+      scale(1.027);
+  }
+  100% {
+    transform: translate(-50%, -50%)
+      translate(var(--nd-rival-x), var(--nd-rival-y));
+  }
+}
+.nd-immersive .nd-floating-dice {
+  top: 50%;
+  left: 75%;
+  width: max-content;
+  white-space: nowrap;
+}
+.nd-immersive .nd-floating-dice.nd-thrower-1 {
+  left: 25%;
+}
+.nd-immersive .nd-roll-button.nd-next-thrower-1 {
+  left: 25%;
+}
+.nd-immersive .nd-floating-dice .nd-dice {
+  gap: clamp(8px, 2.5vw, 26px);
+}
+.nd-immersive .nd-die-scene {
+  --die-size: clamp(28px, 7dvh, 44px);
+  --throw-x: clamp(33px, 16dvw, 250px);
+  --throw-y: clamp(43px, 32dvh, 220px);
+  margin: 0;
+}
+.nd-immersive .nd-die-scene::after {
+  inset: auto 6% -17%;
+  height: 37%;
+  opacity: 0.77;
+  filter: blur(4px);
+}
+.nd-immersive .nd-die-face {
+  padding: calc(var(--die-size) * 0.15);
+  gap: calc(var(--die-size) * 0.075);
+  border-radius: calc(var(--die-size) * 0.16);
+}
+.nd-opening-label {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 9%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #372215e8;
+  color: #ffe8bd;
+  font-size: clamp(11px, 2vw, 15px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (orientation: portrait) {
+  .nd-immersive .nd-die-scene {
+    --die-size: clamp(26px, 8dvw, 40px);
+    --throw-x: clamp(40px, 16dvh, 176px);
+    --throw-y: clamp(42px, 31dvw, 154px);
+  }
+}
+.nd-immersive .nd-die-flight {
+  transform: rotateZ(var(--die-rest));
+}
+.nd-immersive .nd-die-tumbling .nd-die-flight {
+  animation: nd-along-board var(--die-duration) linear var(--die-delay) both;
+}
+.nd-immersive .nd-die-tumbling .nd-real-die {
+  animation: nd-rolling-forward var(--die-duration) linear var(--die-delay) both;
+}
+.nd-immersive .nd-die-tumbling::after {
+  animation: nd-floor-shadow var(--die-duration) linear var(--die-delay) both;
+}
+@keyframes nd-along-board {
+  0% {
+    opacity: 0;
+    transform: translate3d(
+        calc(var(--throw-x) * var(--throw-side) * -1),
+        calc(var(--throw-y) * var(--throw-side)),
+        40px
+      )
+      rotateZ(calc(var(--die-travel) * 33deg));
+  }
+  10% {
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(
+        calc(var(--throw-x) * var(--throw-side) * -0.43),
+        calc(var(--throw-y) * var(--throw-side) * 0.35),
+        0
+      )
+      rotateZ(calc(var(--die-travel) * 24deg));
+  }
+  49% {
+    transform: translate3d(
+        calc(var(--throw-x) * var(--throw-side) * -0.28),
+        calc(var(--throw-y) * var(--throw-side) * 0.2),
+        15px
+      )
+      rotateZ(calc(var(--die-travel) * 17deg));
+  }
+  64% {
+    transform: translate3d(
+        calc(var(--throw-x) * var(--throw-side) * -0.12),
+        calc(var(--throw-y) * var(--throw-side) * 0.075),
+        0
+      )
+      rotateZ(calc(var(--die-travel) * 25deg));
+  }
+  75% {
+    transform: translate3d(
+        calc(var(--throw-x) * var(--throw-side) * -0.047),
+        calc(var(--throw-y) * var(--throw-side) * 0.032),
+        4px
+      )
+      rotateZ(calc(var(--die-rest) + 7deg));
+  }
+  100% {
+    opacity: 1;
+    transform: rotateZ(var(--die-rest));
+  }
+}
+@keyframes nd-rolling-forward {
+  0% {
+    transform: rotateX(calc(var(--die-x) - var(--throw-side) * 650deg))
+      rotateY(calc(var(--die-y) + var(--die-travel) * 315deg));
+  }
+  38% {
+    transform: rotateX(calc(var(--die-x) - var(--throw-side) * 280deg))
+      rotateY(calc(var(--die-y) + var(--die-travel) * 160deg));
+  }
+  66% {
+    transform: rotateX(calc(var(--die-x) - var(--throw-side) * 57deg))
+      rotateY(calc(var(--die-y) + var(--die-travel) * 31deg));
+  }
+  84% {
+    transform: rotateX(calc(var(--die-x) + var(--throw-side) * 7deg))
+      rotateY(calc(var(--die-y) - var(--die-travel) * 6deg));
+  }
+  100% {
+    transform: rotateX(var(--die-x)) rotateY(var(--die-y));
+  }
+}
+@keyframes nd-floor-shadow {
+  0%,
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.77;
+  }
+}
+.nd-next-spot {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+.nd-stack .nd-next-spot {
+  width: min(100%, 57px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: calc(var(--stack-index) * 7%);
+  transform: translateX(-50%);
+}
+.nd-bottom .nd-stack .nd-next-spot {
+  top: auto;
+  bottom: calc(var(--stack-index) * 7%);
+}
+.nd-off-tray .nd-next-spot {
+  left: 3px;
+  right: 3px;
+  height: 12px;
+  top: calc(8px + var(--off-index) * 5%);
+}

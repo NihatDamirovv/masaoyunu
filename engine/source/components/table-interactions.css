@@ -1,0 +1,219 @@
+[data-piece-source],
+.ok-rack > button {
+  touch-action: none;
+  cursor: grab;
+}
+.classic-piece-ghost,
+.okey-piece-ghost {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  transform: translate(-50%, -63%);
+  filter: drop-shadow(1px 4px 4px #0006);
+}
+.drag-checker {
+  display: grid;
+  place-items: center;
+  width: clamp(25px, 7vw, 45px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #624b3c;
+  color: #dc974b;
+}
+.drag-white {
+  background: #fff1cf;
+}
+.drag-black {
+  background: #262a32;
+}
+.ok-discard-target {
+  outline: 2px dashed #ffc875;
+  outline-offset: 3px;
+}
+.connect-disc-source {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 8px;
+}
+.connect-disc-source button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #ffffff13;
+  border: 1px dashed #84a697;
+  border-radius: 50%;
+  padding: 5px;
+  touch-action: none;
+  cursor: grab;
+}
+.connect-disc-source .connect-disc {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+.connect-disc.connect-drag-ghost {
+  position: fixed;
+  width: 31px;
+  height: 31px;
+  z-index: 1200;
+  right: auto;
+  bottom: auto;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.kl-table {
+  --kl-step: clamp(12px, 3.8vw, 24px);
+  padding: clamp(8px, 2.3vw, 20px);
+  margin: 12px auto;
+  border: 2px solid #2b5a36;
+  border-radius: 11px;
+  background:
+    repeating-linear-gradient(137deg, #ffffff04 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 55% 12%, #286038, #143c27 98%);
+  box-shadow:
+    inset 0 0 33px #08160a68,
+    0 5px 14px #18311c30;
+  min-height: clamp(290px, 88vw, 495px);
+}
+.kl-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 8px);
+}
+.kl-columns {
+  margin-top: 7px;
+}
+.kl-column {
+  position: relative;
+  padding-bottom: calc(var(--pile-depth) * var(--kl-step));
+  align-self: start;
+  min-width: 0;
+}
+.kl-slot {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 1px solid #9bbe9b4d;
+  border-radius: 5px;
+  background: #c1e9bc13;
+  color: #dbeade;
+  touch-action: none;
+  box-sizing: border-box;
+}
+.kl-slot:disabled {
+  opacity: 1;
+}
+.kl-slot:not(:disabled) {
+  cursor: grab;
+}
+.kl-stock:not(:disabled),
+.kl-empty:not(:disabled) {
+  cursor: pointer;
+}
+.kl-stock small {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  border-radius: 3px;
+  background: #f7f0d7;
+  color: #26433a;
+  padding: 1px 3px;
+  line-height: 1.15;
+  font-size: clamp(8px, 2vw, 12px);
+}
+.kl-slot.kl-back {
+  background:
+    repeating-linear-gradient(45deg, #f7f1d8 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, #f7f1d8 0 1px, transparent 1px 4px),
+    #55766a;
+  border: 3px solid #f7efd9;
+  box-shadow:
+    0 2px 3px #0b271d70,
+    inset 0 0 0 1px #384f45;
+}
+.kl-placeholder {
+  color: #b6d8b89c;
+  font-size: clamp(15px, 5vw, 28px);
+}
+.kl-stacked {
+  position: absolute;
+  top: calc(var(--card-position) * var(--kl-step));
+  left: 0;
+}
+.kl-card {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: #fff9e9;
+  border-radius: 4px;
+  border: 1px solid #e0cead;
+  box-shadow: 0 2px 3px #00291955;
+  color: #252724;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+.kl-card.kl-red {
+  color: #b51e3b;
+}
+.kl-corner {
+  position: absolute;
+  left: 8%;
+  top: 5%;
+  text-align: center;
+  font-size: clamp(8px, 2.5vw, 15px);
+  line-height: 0.83;
+}
+.kl-corner.kl-opposite {
+  left: auto;
+  top: auto;
+  bottom: 5%;
+  right: 8%;
+  transform: rotate(180deg);
+}
+.kl-pips {
+  position: absolute;
+  inset: 15% 14%;
+}
+.kl-pips > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(7px, 2.15vw, 14px);
+  line-height: 1;
+}
+.kl-ace > span {
+  font-size: clamp(16px, 5vw, 32px);
+}
+.kl-court {
+  position: absolute;
+  inset: 19% 23%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 1px solid #9e754e;
+  border-radius: 40% 40% 32% 32%;
+  background: #e8dbb4;
+  font-size: clamp(9px, 4vw, 25px);
+  line-height: 1;
+}
+.kl-court small {
+  font-size: 0.59em;
+}
+.kl-selected {
+  opacity: 0.77;
+}
+.kl-slot.kl-target,
+.kl-column.kl-target > .kl-slot:last-child {
+  outline: 2px solid #ffd981;
+  outline-offset: -1px;
+}
+.kl-ghost {
+  --kl-step: clamp(12px, 3.8vw, 24px);
+  position: fixed;
+  z-index: 1200;
+  pointer-events: none;
+  filter: drop-shadow(1px 4px 5px #0005);
+}

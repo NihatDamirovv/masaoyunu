@@ -1,0 +1,141 @@
+.reaction-page {
+  margin: 0 auto;
+  width: min(100%, 870px);
+}
+.reaction-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(14px, 3vw, 24px);
+}
+.reaction-header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(1.25rem, 5vw, 2.15rem);
+}
+.reaction-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 11px;
+}
+.reaction-scores > div {
+  padding: 10px clamp(11px, 3vw, 18px);
+  border: 1px solid #a6c5fe50;
+  border-radius: 12px;
+  background: #172645;
+}
+.reaction-scores span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  color: #bfd4ff;
+}
+.reaction-scores strong {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(1.05rem, 4vw, 1.55rem);
+  font-variant-numeric: tabular-nums;
+}
+.reaction-surface {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  min-height: clamp(230px, 41vh, 410px);
+  padding: clamp(15px, 5vw, 38px);
+  border: 1px solid #739ae18a;
+  border-radius: clamp(14px, 4vw, 24px);
+  color: #fff8ec;
+  background:
+    radial-gradient(ellipse at top left, #416db2, transparent 80%), #1e366c;
+  box-shadow:
+    inset 0 1px 0 #ffffff35,
+    0 12px 38px #0a142a6b;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.reaction-surface:focus-visible {
+  outline: 3px solid #ffe1a8;
+  outline-offset: 4px;
+}
+.reaction-surface[data-phase="waiting"] {
+  background:
+    radial-gradient(ellipse at top left, #81495b, transparent 80%), #572940;
+  border-color: #eea8b166;
+}
+.reaction-surface[data-phase="ready"] {
+  color: #092819;
+  background: #63e7a5;
+  border-color: #a2ffcc;
+}
+.reaction-surface[data-phase="early"] {
+  background:
+    radial-gradient(ellipse at top left, #9c4354, transparent 80%), #671833;
+  border-color: #ffa8b283;
+}
+.reaction-surface[data-phase="finished"] {
+  color: #fff0ce;
+  border-color: #ffdd9488;
+  background:
+    radial-gradient(ellipse at top left, #6c563a, transparent 80%), #303a64;
+}
+.reaction-inner {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.reaction-inner strong {
+  font-size: clamp(1.3rem, 5vw, 2.75rem);
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+}
+.reaction-inner small {
+  font-size: clamp(0.84rem, 2.7vw, 1rem);
+}
+.reaction-page:not([data-reduce-motion])
+  .reaction-surface:is([data-phase="between"], [data-phase="finished"])
+  .reaction-inner {
+  animation: reaction-result-enter 220ms ease-out;
+}
+@keyframes reaction-result-enter {
+  from {
+    transform: translateY(6px);
+    opacity: 0.72;
+  }
+}
+.reaction-summary {
+  margin-top: 18px;
+}
+.reaction-summary h2 {
+  margin: 0 0 7px;
+  font-size: 0.91rem;
+  color: #d0ddfb;
+}
+.reaction-attempts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.reaction-attempts li {
+  padding: 8px 2px;
+  border: 1px solid #b1c5ee3a;
+  border-radius: 9px;
+  text-align: center;
+  background: #172645;
+  color: #b2c4e7;
+  font-size: clamp(0.7rem, 2.8vw, 0.95rem);
+  font-variant-numeric: tabular-nums;
+}
+.reaction-attempts li[data-done="true"] {
+  border-color: #79c9b184;
+  color: #c8f8e0;
+  background: #203c4a;
+}

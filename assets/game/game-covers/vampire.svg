@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <defs><linearGradient id="night" x2=".8" y2="1"><stop stop-color="#432951"/><stop offset="1" stop-color="#211a35"/></linearGradient><radialGradient id="moon"><stop stop-color="#fff0c5"/><stop offset="1" stop-color="#ffad9f"/></radialGradient></defs>
+  <ellipse cx="161" cy="104" rx="126" ry="79" fill="url(#night)" stroke="#d286ac" stroke-width="4"/>
+  <circle cx="176" cy="83" r="48" fill="url(#moon)"/><path d="M137 79h34m24-17h18m-43 41h44" stroke="#a85683" stroke-opacity=".27" stroke-width="4" stroke-linecap="round"/>
+  <path d="M43 149q43-35 88-4 38-25 68-16 31-20 74 19-40 38-112 35-75 0-118-34Z" fill="#301e41"/>
+  <g stroke="#321c3d" stroke-width="4" stroke-linejoin="round">
+    <path d="M63 144v-30l30-21 35 29v28Z" fill="#99547a"/><path d="m56 119 36-37 43 38-20-3-23-24-29 29Z" fill="#5e365f"/><path d="M94 148v-18h14v18" fill="#f8c586"/><path d="M73 129h9v9h-9Z" fill="#f8c586" stroke="none"/>
+    <path d="M149 151q24-16 27-55l21 13 21-13q4 34 25 55-44 17-94 0Z" fill="#812f63"/>
+    <path d="M175 106l-5-20 15 9 21-1 14-10-3 20q-4 29-22 30t-20-28Z" fill="#f4c8be"/>
+  </g>
+  <path d="m185 117 10 4 12-4-6 10-5-5-5 4Z" fill="#5a324c"/><path d="M184 108h4m15 0h4" stroke="#523649" stroke-width="3" stroke-linecap="round"/>
+  <path d="M101 63q12-2 19 8 8-10 21-8-3 7-9 9l-11 8-12-8q-5-1-8-9Zm120-12q8-1 12 5 5-6 13-5-2 5-7 6l-6 5-6-5q-4-1-6-6Z" fill="#291d38"/><path d="M72 70h.01m179 18h.01m-29-59h.01" stroke="#ffd8b7" stroke-width="4" stroke-linecap="round"/>
+</svg>

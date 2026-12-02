@@ -1,0 +1,246 @@
+.m-shell.m-modern.m-themed-game.m-light {
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    color-mix(in srgb, var(--cover-bg) 32%, #fffaf0) 0%,
+    #f6f5ee 90%
+  );
+}
+.m-shell.m-modern.m-themed-game.m-dark {
+  background: radial-gradient(
+    ellipse at 50% 12%,
+    color-mix(in srgb, var(--cover-bg) 23%, #161b18) 0%,
+    #141916 90%
+  );
+}
+.m-setup-art.art-domino {
+  background: linear-gradient(140deg, #2b865f, #115440);
+}
+.m-setup-art.art-domino .gc-art {
+  min-height: 200px;
+}
+.m-setup-art.art-domino .gc-scene {
+  width: min(70%, 270px);
+}
+.m-option-slider {
+  margin: 12px 0 16px;
+  width: 100%;
+  text-align: center;
+}
+.m-option-slider + .m-option-slider {
+  border-top: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 15%, transparent);
+  padding-top: 12px;
+}
+.m-option-slider .m-level-labels {
+  display: grid;
+  grid-template-columns: repeat(var(--option-count), minmax(0, 1fr));
+  gap: 3px;
+}
+.m-option-slider .m-level-labels button {
+  min-width: 0;
+  line-height: 1.2;
+  padding-inline: 2px;
+  overflow-wrap: anywhere;
+}
+.m-option-current {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  margin: 0 0 4px;
+  color: var(--difficulty);
+  text-shadow: 0 1px 2px #0003;
+  font-size: clamp(19px, 5.7vw, 30px);
+  font-weight: 800;
+}
+.m-option-current > span {
+  grid-area: 1/1;
+  transform: translateY(7px) scale(0.93);
+  opacity: 0;
+  transition:
+    opacity 0.19s ease,
+    transform 0.24s ease;
+}
+.m-option-current > span.is-current {
+  transform: none;
+  opacity: 1;
+}
+
+.m-shell .dialog:has(.game-victory) {
+  text-align: center;
+  border: 1px solid #eabb63;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 10%, #365247, #162b28);
+  color: #fff5db;
+  max-width: min(90vw, 410px);
+  box-shadow: 0 22px 68px #10180ea1;
+  animation: game-victory-arrive 0.34s cubic-bezier(0.12, 0.8, 0.21, 1.14);
+}
+.m-shell .dialog:has(.game-victory) h2 {
+  color: #fff5db;
+}
+.dialog:has(.game-victory)::backdrop {
+  background: #0a191ab8;
+}
+.game-victory {
+  color: #ffd87a;
+  display: grid;
+  place-items: center;
+  gap: 20px;
+  padding: 5px 0 10px;
+}
+.game-victory svg {
+  filter: drop-shadow(0 3px 15px #ffd87a72);
+  animation: game-win-trophy 0.46s ease-out;
+}
+.game-victory .button {
+  background: #ffd87a;
+  color: #263326;
+  border-color: #ffd87a;
+}
+@keyframes game-victory-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.87);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes game-win-trophy {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hang-drawing .hang-part {
+  stroke-dasharray: 100;
+  animation: hang-draw-part 0.22s both;
+  animation-delay: var(--hang-delay, 0ms);
+}
+@keyframes hang-draw-part {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+.hang-still .hang-drawing .hang-part {
+  animation: none;
+}
+
+.sea-grid > button {
+  position: relative;
+}
+.sea-salvo {
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+}
+.sea-salvo.sea-flight {
+  width: 24%;
+  height: 61%;
+  background: linear-gradient(
+    90deg,
+    #9ebbc5,
+    #fff6d4 52%,
+    #a1593d 55%,
+    #ffa45e
+  );
+  border: 1px solid #f9ddab;
+  border-radius: 44% 44% 20% 20%;
+  box-shadow: 0 0 5px #ffac5b;
+  animation: sea-rocket-fall 390ms cubic-bezier(0.36, 0.09, 0.51, 1) both;
+}
+.sea-salvo.sea-flight::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 96%;
+  height: 225%;
+  border-radius: 70% 70% 28% 28%;
+  background: linear-gradient(transparent, #ff7a2d66, #ffdd87);
+}
+.sea-salvo.sea-impact {
+  animation: sea-impact-flash 440ms ease-out both;
+  border-radius: 50%;
+}
+.sea-salvo.sea-explosion.sea-impact {
+  background: radial-gradient(
+    circle,
+    #fff9c9 0 13%,
+    #ffcf62 23%,
+    #ff7627 43%,
+    #b4371a99 59%,
+    transparent 71%
+  );
+  box-shadow: 0 0 8px #ffa4429c;
+}
+.sea-salvo.sea-splash.sea-impact {
+  background: radial-gradient(
+    circle,
+    #e3f7ff 0 13%,
+    transparent 18%,
+    transparent 35%,
+    #a6def4 42%,
+    transparent 65%
+  );
+}
+@keyframes sea-rocket-fall {
+  from {
+    opacity: 0;
+    transform: translate(340%, -450%) rotate(158deg) scale(0.75);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(158deg);
+  }
+}
+@keyframes sea-impact-flash {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-option-current > span,
+  .game-victory svg,
+  .dialog:has(.game-victory),
+  .hang-drawing .hang-part,
+  .sea-salvo {
+    animation: none;
+    transition: none;
+  }
+  .sea-flight {
+    display: none;
+  }
+  .sea-impact {
+    transform: translate(-50%, -50%);
+  }
+}

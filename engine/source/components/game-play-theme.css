@@ -1,0 +1,157 @@
+body:has(.m-playing[data-gameplay]) {
+  background-color: #141e23;
+}
+
+.m-shell.m-playing[data-gameplay] {
+  --m-bg: var(--game-base);
+  --m-text: #f8f4ee;
+  --m-accent: var(--game-accent);
+  --m-panel: color-mix(in srgb, var(--game-base) 56%, var(--game-glow));
+  --m-muted: color-mix(in srgb, var(--m-text) 77%, var(--game-base));
+  --m-line: color-mix(in srgb, var(--game-accent) 28%, var(--game-base));
+  --game-control: color-mix(in srgb, var(--game-accent) 10%, var(--m-panel));
+  --background: var(--m-bg);
+  --surface: var(--m-panel);
+  --ink: var(--m-text);
+  --muted: var(--m-muted);
+  --line: var(--m-line);
+  color-scheme: dark;
+  color: var(--m-text);
+  background:
+    radial-gradient(ellipse 105% 58% at 23% 0%, var(--game-glow), transparent),
+    var(--game-base);
+}
+
+.m-playing[data-gameplay] > .m-header {
+  background: color-mix(in srgb, var(--game-glow) 30%, var(--game-base));
+}
+
+.m-playing[data-gameplay] > .m-footer {
+  background: var(--game-base);
+  border-top: 1px solid var(--m-line);
+}
+
+.m-playing[data-gameplay] > .m-game-content {
+  background: transparent;
+  color: var(--m-text);
+}
+
+.m-playing[data-gameplay] .m-game-content :is(.solo-surface, .solo-guide) {
+  background-color: var(--m-panel);
+  border-color: var(--m-line);
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  :is(
+    .solo-heading h1,
+    .solo-stats strong,
+    .solo-guide h2,
+    .solo-result h2,
+    .solo-welcome h2,
+    .quiz-prompt,
+    .quiz-waiting
+  ) {
+  color: var(--m-text);
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  :is(
+    .solo-heading p,
+    .solo-stats > span,
+    .solo-guide ol,
+    .solo-result,
+    .solo-welcome p,
+    .online-field,
+    .back-link,
+    .quiz-waiting p,
+    .quiz-question-meta,
+    .quiz-feedback,
+    .quiz-player span,
+    .quiz-note
+  ) {
+  color: var(--m-muted);
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  :is(.solo-welcome > span, .solo-mode, .quiz-player > b, .who-ready > span) {
+  color: var(--m-accent);
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  :is(.online-field input, .solo-mode, .direction-controls button) {
+  background-color: var(--game-control);
+  border-color: var(--m-line);
+  color: var(--m-text);
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  .button-primary:not(:where(.game-victory *)) {
+  background-color: var(--m-accent);
+  border-color: transparent;
+  color: var(--game-base);
+  font-weight: 600;
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  .button-primary:not(:disabled, :where(.game-victory *)):hover {
+  background-color: color-mix(in srgb, var(--m-accent) 84%, white);
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  :is(.button-light, .button-secondary):not(:where(.sea-panel *)) {
+  background-color: var(--game-control);
+  border-color: var(--m-line);
+  color: var(--m-text);
+}
+
+.m-playing[data-gameplay]
+  .m-game-content
+  :is(.button, .quiz-option, .online-field input):focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 3px;
+}
+
+.m-playing[data-gameplay] .quiz-option {
+  color: var(--m-text);
+  background: var(--game-control);
+  border-color: var(--m-line);
+}
+
+.m-playing[data-gameplay] .quiz-option > span {
+  color: var(--m-text);
+  background: var(--m-bg);
+}
+
+.m-playing[data-gameplay] .quiz-option.chosen {
+  border-color: #e8be75;
+  background: #55422e;
+}
+
+.m-playing[data-gameplay] .quiz-option.correct {
+  border-color: #9ddaaf;
+  background: #27523d;
+}
+
+.m-playing[data-gameplay] .quiz-option.incorrect {
+  border-color: #f4aca2;
+  background: #66373e;
+}
+
+.m-playing[data-gameplay]
+  :is(.quiz-timer, .quiz-player, .quiz-results > div, .solo-guide > p) {
+  border-color: var(--m-line);
+}
+
+.m-playing[data-gameplay] .quiz-timer {
+  background-color: var(--game-control);
+}
+.m-playing[data-gameplay] .quiz-timer > span {
+  background-color: var(--m-accent);
+}

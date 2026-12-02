@@ -1,0 +1,217 @@
+.vampire-page {
+  max-width: 990px;
+  margin: 0 auto;
+  --v-accent: #e6b3cd;
+  --v-edge: #e8a9c64a;
+  --v-surface: #241a31;
+}
+.vampire-match[data-phase="discussion"],
+.vampire-match[data-phase="vote"] {
+  --v-accent: #ffdb9e;
+  --v-edge: #f6c97f58;
+  --v-surface: #30212c;
+}
+.vampire-heading,
+.vampire-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+.vampire-heading {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+.vampire-heading h1,
+.vampire-stage h1,
+.vampire-stage h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3.8vw, 2rem);
+}
+.vampire-heading button,
+.vampire-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vampire-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(9px, 3vw, 19px);
+  padding: clamp(13px, 4vw, 26px);
+  border: 1px solid var(--v-edge);
+  border-radius: 17px;
+  color: var(--v-accent);
+  background:
+    radial-gradient(ellipse at 0% 20%, #71456c, transparent 75%),
+    var(--v-surface);
+  animation: vampire-stage-enter 300ms ease-out;
+}
+.vampire-match:is([data-phase="discussion"], [data-phase="vote"])
+  .vampire-stage {
+  background:
+    radial-gradient(ellipse at 0% 20%, #7f4a43, transparent 78%),
+    var(--v-surface);
+}
+.vampire-stage p,
+.vampire-notice {
+  margin: 5px 0 0;
+  font-size: 0.86rem;
+}
+.vampire-time,
+.vampire-code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--v-edge);
+  border-radius: 9px;
+  background: #150e2366;
+  font-variant-numeric: tabular-nums;
+}
+.vampire-code {
+  font-family: monospace;
+  letter-spacing: 0.09em;
+}
+.vampire-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(245px, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+  align-items: start;
+}
+.vampire-layout > .vampire-main:only-child {
+  grid-column: 1 / -1;
+}
+.vampire-role,
+.vampire-chat {
+  padding: 12px;
+  border: 1px solid var(--v-edge);
+  border-radius: 12px;
+  background: var(--v-surface);
+}
+.vampire-role[data-role="vampire"] {
+  background: #4d2034;
+}
+.vampire-role {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.vampire-role p {
+  margin: 3px 0 0;
+}
+.vampire-role button,
+.vampire-role strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vampire-instruction {
+  margin: 12px 0 0;
+  color: var(--v-accent);
+}
+.vampire-roster {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 204px), 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+.vampire-roster li {
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--v-edge);
+  border-radius: 10px;
+  background: var(--v-surface);
+}
+.vampire-avatar {
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #eee0f326;
+  color: var(--v-accent);
+}
+.vampire-roster li[data-out="true"] {
+  opacity: 0.7;
+}
+.vampire-roster li[data-selected="true"] {
+  border-color: var(--v-accent);
+  box-shadow: inset 0 0 0 1px var(--v-accent);
+}
+.vampire-roster li > div {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.vampire-roster li small {
+  display: block;
+  color: var(--v-accent);
+}
+.vampire-roster button {
+  min-height: 36px;
+  padding: 6px 9px;
+  font-size: 0.78rem;
+}
+.vampire-chat h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.vampire-messages {
+  max-height: 230px;
+  overflow: auto;
+  min-height: 72px;
+  scroll-padding: 8px;
+}
+.vampire-messages p {
+  display: grid;
+  overflow-wrap: anywhere;
+  margin: 7px 0;
+  padding: 5px 8px;
+  background: #0f091d42;
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
+.vampire-messages strong {
+  color: var(--v-accent);
+}
+.vampire-chat form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.vampire-chat input {
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  padding: 6px 8px;
+  border: 1px solid var(--v-edge);
+  border-radius: 8px;
+  background: #150e23;
+  color: #fff2f7;
+  font-size: 1rem;
+}
+@keyframes vampire-stage-enter {
+  from {
+    transform: translateY(5px);
+    opacity: 0.65;
+  }
+}
+@media (max-width: 740px) {
+  .vampire-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vampire-stage {
+    animation: none;
+  }
+}

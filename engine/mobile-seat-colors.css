@@ -1,0 +1,25 @@
+/* Player colors for the mobile match. Game boards retain their original artwork. */
+.m-mobile .m3-xo .mark-x { color: #65a8ff !important; }
+.m-mobile .m3-xo .mark-o { color: #ff777f !important; }
+.m-mobile .disc-green, .m-mobile .connect-board .green-disc { background: #65a8ff !important; }
+.m-mobile .disc-gold, .m-mobile .connect-board .yellow-disc { background: #ff777f !important; }
+.m-mobile .classic-white { color: #82c4ff !important; -webkit-text-stroke-color: #133858; }
+.m-mobile .classic-black { color: #d74c61 !important; -webkit-text-stroke-color: #461421; }
+.m-mobile .draughts-page:not(.chess-page) .draughts-piece.white,
+.m-mobile .draughts-page .drag-white,
+.m-mobile .rv-black { background: radial-gradient(circle at 35% 22%,#baddff,#3478c1 70%,#214b78) !important; }
+.m-mobile .draughts-page:not(.chess-page) .draughts-piece.black,
+.m-mobile .draughts-page .drag-black,
+.m-mobile .rv-white { background: radial-gradient(circle at 35% 22%,#ffd0c9,#cf4c60 70%,#77253a) !important; }
+.m-mobile .nd-wood-board .nd-stack .nd-white,
+.m-mobile .nd-off-tray .nd-white,
+.m-mobile .nd-drag-ghost.nd-white { background: radial-gradient(circle at 35% 22%,#aacffc,#316da7 72%,#254767) !important; border-color: #244b73; }
+.m-mobile .nd-wood-board .nd-stack .nd-black,
+.m-mobile .nd-off-tray .nd-black,
+.m-mobile .nd-drag-ghost.nd-black { background: radial-gradient(circle at 35% 22%,#ecb1a8,#a84247 72%,#563035) !important; border-color: #653034; }
+.m-mobile .nd-checker-star { color: #f3f8ff; }
+.m-mobile .ludo-page [data-color="0"] { --ludo-color: #3f79a3; --ludo-light: #abdaeb; --ludo-shadow: #1e415d; }
+.m-mobile .ludo-page [data-color="1"],
+.m-mobile[data-count="2"] .ludo-page [data-color="2"] { --ludo-color: #b84843; --ludo-light: #fabcad; --ludo-shadow: #6a1919; }
+.m-mobile .mobile-match { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.m-mobile[data-gameplay="vampire"] .mobile-match { grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); }

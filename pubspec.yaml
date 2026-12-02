@@ -1,0 +1,40 @@
+name: masaoyunu
+description: "MasaOyunu offline mobile game collection."
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/catalog.json
+    - assets/mascot.png
+    - assets/covers/
+    - assets/game/
+    - assets/game/THIRD-PARTY-LICENSES.txt
+    - assets/game/game-covers/
+    - assets/game/images/memory-objects/
+    - assets/game/images/sliding/
+    - assets/game/tutorials/
+    - assets/game/promo-clips/
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/poppins-regular.ttf
+          weight: 400
+        - asset: assets/fonts/poppins-semibold.ttf
+          weight: 600
+        - asset: assets/fonts/poppins-bold.ttf
+          weight: 700
